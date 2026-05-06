@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onn The Go — Premium Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #9B72CF;
+      --purple-light: #f3eff9;
+      --purple-mid: #6B4FA0;
+      --purple-dark: #1C1428;
+      --purple-surface: #251938;
+      --purple-border: #3D2A5A;
+      --ink: #1a1a1a;
+      --ink-soft: #555;
+      --ink-muted: #999;
+      --ink-faint: #bbb;
+      --cream: #faf9f7;
+      --cream-border: #f0ece8;
+      --white: #ffffff;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 48px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--cream-border);
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-bars { display: flex; flex-direction: column; gap: 3px; }
+    .nav-bar { height: 2px; background: var(--purple); border-radius: 2px; }
+    .nb1 { width: 22px; } .nb2 { width: 14px; } .nb3 { width: 18px; }
+    .nav-divider { width: 1px; height: 28px; background: var(--cream-border); margin: 0 4px; }
+    .logo-text { display: flex; flex-direction: column; align-items: center; }
+    .logo-onn { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); letter-spacing: -0.3px; line-height: 1; }
+    .logo-thego { font-size: 7.5px; letter-spacing: 5px; color: var(--purple); text-transform: uppercase; margin-top: 2px; }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: var(--sans);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #333; }
+    .nav-cta svg { width: 14px; height: 14px; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+      padding: 80px 48px 80px;
+      background: var(--cream);
+      border-bottom: 0.5px solid var(--cream-border);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--purple-light);
+      color: var(--purple-mid);
+      font-size: 11px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+    .hero-badge svg { width: 12px; height: 12px; }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+    .hero-title em { font-style: italic; color: var(--purple); }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--ink-muted);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: var(--sans);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-dark:hover { background: #333; transform: translateY(-1px); }
+    .btn-dark svg { width: 15px; height: 15px; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink-soft);
+      border: 0.5px solid #ddd;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: var(--sans);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: #aaa; color: var(--ink); }
+
+    /* App mockup */
+    .app-frame {
+      background: var(--white);
+      border-radius: 22px;
+      border: 0.5px solid #ece8f0;
+      padding: 22px;
+      width: 220px;
+      box-shadow: 0 4px 40px rgba(155,114,207,0.10);
+      flex-shrink: 0;
+    }
+    .app-greet { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+    .app-hint { font-size: 11px; color: var(--ink-faint); margin-bottom: 18px; }
+
+    .c-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0.5px solid var(--cream-border);
+    }
+    .c-ico { width: 36px; height: 36px; background: var(--purple-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .c-nm { font-size: 12px; font-weight: 500; color: var(--ink); }
+    .c-pr { font-size: 11px; color: var(--purple); font-weight: 500; }
+    .c-tm { background: var(--purple-light); color: var(--purple); font-size: 9px; padding: 2px 7px; border-radius: 8px; display: inline-block; margin-top: 3px; }
+    .c-ob { background: var(--ink); color: var(--white); border: none; padding: 5px 11px; border-radius: 7px; font-size: 10px; font-family: var(--sans); margin-left: auto; cursor: pointer; flex-shrink: 0; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 0.5px solid var(--cream-border);
+    }
+    .stat { padding: 24px; text-align: center; border-right: 0.5px solid var(--cream-border); }
+    .stat:last-child { border-right: none; }
+    .stat-n { font-family: var(--serif); font-size: 28px; font-weight: 500; color: var(--ink); }
+    .stat-l { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 72px 48px; }
+    .section-alt { padding: 72px 48px; background: var(--cream); border-top: 0.5px solid var(--cream-border); border-bottom: 0.5px solid var(--cream-border); }
+
+    .sec-eye { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; font-weight: 500; }
+    .sec-ttl { font-family: var(--serif); font-size: 36px; font-weight: 500; color: var(--ink); margin-bottom: 12px; line-height: 1.15; }
+    .sec-sub { font-size: 15px; color: var(--ink-muted); margin-bottom: 40px; max-width: 480px; line-height: 1.8; }
+
+    /* ── VALUE GRID ── */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--cream-border);
+      border: 0.5px solid var(--cream-border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .v-item { background: var(--white); padding: 32px 26px; }
+    .v-ico {
+      width: 42px; height: 42px;
+      background: var(--purple-light);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      color: var(--purple);
+    }
+    .v-ico svg { width: 20px; height: 20px; stroke: var(--purple); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .v-ttl { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 7px; }
+    .v-dsc { font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+
+    /* ── STEPS ── */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 0;
+    }
+    .step-line { position: absolute; top: 23px; left: 12.5%; right: 12.5%; height: 1px; background: #ece8f4; z-index: 0; }
+    .step { text-align: center; padding: 0 12px; position: relative; z-index: 1; }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px; font-weight: 600;
+      color: var(--purple);
+      margin: 0 auto 16px;
+    }
+    .step-ttl { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+    .step-dsc { font-size: 12px; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ── PROMISE ── */
+    .promise-card {
+      background: var(--cream);
+      border: 0.5px solid var(--cream-border);
+      border-radius: 16px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .promise-left { flex: 1; min-width: 240px; }
+    .promise-title { font-family: var(--serif); font-size: 30px; font-weight: 500; color: var(--ink); line-height: 1.25; margin-bottom: 14px; }
+    .promise-title em { font-style: italic; color: var(--purple); }
+    .promise-body { font-size: 14px; color: var(--ink-muted); line-height: 1.8; }
+    .promise-right { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+    .promise-label { font-size: 10px; color: var(--ink-faint); letter-spacing: 2px; text-transform: uppercase; }
+    .promise-price { font-family: var(--serif); font-size: 17px; font-weight: 500; color: var(--purple); text-align: center; line-height: 1.4; }
+    .promise-pill { background: var(--purple-light); color: var(--purple-mid); font-size: 11px; padding: 6px 16px; border-radius: 20px; }
+
+    /* ── APP SECTION ── */
+    .app-section {
+      background: var(--purple-dark);
+      padding: 72px 48px;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .as-eye { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 10px; font-weight: 500; }
+    .as-ttl { font-family: var(--serif); font-size: 40px; font-weight: 500; color: var(--white); line-height: 1.15; margin-bottom: 12px; }
+    .as-sub { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.8; margin-bottom: 28px; max-width: 380px; }
+    .as-feats { display: flex; flex-direction: column; gap: 13px; margin-bottom: 32px; }
+    .as-feat { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.6); }
+    .as-dot { width: 5px; height: 5px; background: var(--purple); border-radius: 50%; flex-shrink: 0; }
+    .dl-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .dl-btn {
+      background: rgba(255,255,255,0.07);
+      border: 0.5px solid rgba(255,255,255,0.14);
+      color: var(--white);
+      padding: 11px 20px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: var(--sans);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .dl-btn:hover { background: rgba(255,255,255,0.12); }
+    .dl-btn svg { width: 16px; height: 16px; fill: var(--purple); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 0.5px solid var(--cream-border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-logo { display: flex; flex-direction: column; align-items: flex-start; }
+    .foot-onn { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); }
+    .foot-thego { font-size: 7px; letter-spacing: 4px; color: var(--purple); text-transform: uppercase; margin-top: 1px; }
+    .foot-copy { font-size: 12px; color: var(--ink-faint); }
+    .foot-est { font-size: 11px; color: #ccc; letter-spacing: 1px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 48px 20px; gap: 40px; }
+      .hero-title { font-size: 36px; }
+      .app-frame { width: 100%; max-width: 320px; margin: 0 auto; }
+      .stats-bar { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 0.5px solid var(--cream-border); }
+      .stat:last-child { border-bottom: none; }
+      .section, .section-alt { padding: 48px 20px; }
+      .steps-row { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .step-line { display: none; }
+      .promise-card { padding: 28px; gap: 28px; }
+      .app-section { padding: 48px 20px; }
+      .as-ttl { font-size: 30px; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge { animation: fadeUp 0.5s ease both; }
+    .hero-title  { animation: fadeUp 0.5s 0.1s ease both; }
+    .hero-sub    { animation: fadeUp 0.5s 0.2s ease both; }
+    .hero-btns   { animation: fadeUp 0.5s 0.3s ease both; }
+    .app-frame   { animation: fadeUp 0.5s 0.2s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-bars">
+        <div class="nav-bar nb1"></div>
+        <div class="nav-bar nb2"></div>
+        <div class="nav-bar nb3"></div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="logo-text">
+        <div class="logo-onn">ONN</div>
+        <div class="logo-thego">the &nbsp; go</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#promise">Our promise</a></li>
+      <li><a href="#app">App</a></li>
+    </ul>
+    <a href="#app" class="nav-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16l-4-4h3V4h2v8h3l-4 4z"/><path d="M20 18H4"/></svg>
+      Download App
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Delhi NCR &nbsp;·&nbsp; est. 2026
+      </div>
+      <h1 class="hero-title">Craft coffee that fits<br/>into <em>every morning.</em></h1>
+      <p class="hero-sub">We believe a truly great cup of coffee shouldn't feel like a treat. It should feel like a given.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-dark">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+        <a href="#" class="btn-dark">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.65.19.97.06l12.26-6.97-2.63-2.62-10.6 9.53zm-1.04-20.7c-.09.23-.14.49-.14.78v18.62c0 .29.05.55.14.78l.07.07 10.43-10.43v-.24L2.21 2.99l-.07.07zm21.08 9.44l-2.95-1.68-2.93 2.93 2.93 2.93 2.96-1.69c.84-.48.84-1.26-.01-1.49zm-19.45 9.78L14.03 12 3.77 1.72c-.32-.13-.68-.1-.97.06-.53.3-.8.85-.8 1.49v18.62c0 .64.27 1.19.77 1.49z"/></svg>
+          Play Store
+        </a>
+        <a href="#why" class="btn-outline">See why →</a>
+      </div>
+    </div>
+
+    <div class="app-frame">
+      <div class="app-greet">Good morning! ☀️</div>
+      <div class="app-hint">What are you having today?</div>
+      <div class="c-card">
+        <div class="c-ico">☕</div>
+        <div>
+          <div class="c-nm">Flat White</div>
+          <div class="c-pr">Great price</div>
+          <div class="c-tm">⏱ Ready in 4 min</div>
+        </div>
+        <button class="c-ob">Order</button>
+      </div>
+      <div class="c-card">
+        <div class="c-ico">🧋</div>
+        <div>
+          <div class="c-nm">Cold Brew</div>
+          <div class="c-pr">Great price</div>
+          <div class="c-tm">⏱ Ready in 2 min</div>
+        </div>
+        <button class="c-ob">Order</button>
+      </div>
+      <div class="c-card">
+        <div class="c-ico">🍵</div>
+        <div>
+          <div class="c-nm">Cappuccino</div>
+          <div class="c-pr">Great price</div>
+          <div class="c-tm">⏱ Ready in 5 min</div>
+        </div>
+        <button class="c-ob">Order</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-n">4 min</div>
+      <div class="stat-l">Avg. pickup time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">100%</div>
+      <div class="stat-l">App-first ordering</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">Zero</div>
+      <div class="stat-l">Queue. Ever.</div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="sec-eye">Why Onn The Go</div>
+    <div class="sec-ttl">Specialty coffee, rethought.</div>
+    <div class="sec-sub">We obsess over quality — from bean sourcing to the final pour. The only thing we trimmed was the overhead.</div>
+    <div class="value-grid">
+      <div class="v-item">
+        <div class="v-ico">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="v-ttl">Specialty grade beans</div>
+        <div class="v-dsc">Every cup is brewed with the same care you'd expect from the finest cafés in the city.</div>
+      </div>
+      <div class="v-item">
+        <div class="v-ico">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="v-ttl">Order ahead, always</div>
+        <div class="v-dsc">No queues. No waiting. Your coffee is being made the moment you place your order.</div>
+      </div>
+      <div class="v-item">
+        <div class="v-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="v-ttl">Live pickup time</div>
+        <div class="v-dsc">Know exactly when to walk in — down to the minute, every time.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-alt" id="how">
+    <div class="sec-eye">How it works</div>
+    <div class="sec-ttl">Order. Walk. Pick up.</div>
+    <div class="sec-sub">Designed for people who move fast.</div>
+    <div class="steps-row">
+      <div class="step-line"></div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-ttl">Open the app</div>
+        <div class="step-dsc">Browse the menu, customise your order</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-ttl">Place & pay</div>
+        <div class="step-dsc">Instant confirmation + ready time</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-ttl">Head over</div>
+        <div class="step-dsc">Walk to your nearest outlet</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-ttl">Pick up & go</div>
+        <div class="step-dsc">Your cup is ready. No queue, no wait.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="section" id="promise">
+    <div class="sec-eye">Our promise</div>
+    <div class="sec-ttl">Premium shouldn't be a privilege.</div>
+    <div class="sec-sub">We built Onn The Go on a simple belief — that a great cup of coffee should fit into your everyday, not just your special occasions.</div>
+    <div class="promise-card">
+      <div class="promise-left">
+        <div class="promise-title">The coffee you love,<br/><em>every single day.</em></div>
+        <div class="promise-body">Same craft. Same quality. Without the guilt of spending a fortune on something you deserve to enjoy daily.</div>
+      </div>
+      <div class="promise-right">
+        <div class="promise-label">Priced for</div>
+        <div class="promise-price">Every day,<br/>not just someday</div>
+        <div class="promise-pill">Pickup only · App orders</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section class="app-section" id="app">
+    <div style="flex:1; min-width: 260px;">
+      <div class="as-eye">The app</div>
+      <div class="as-ttl">Your coffee.<br/>Your schedule.</div>
+      <div class="as-sub">Everything from browsing to pickup, in one seamless experience built for busy lives.</div>
+      <div class="as-feats">
+        <div class="as-feat"><div class="as-dot"></div>Real-time order tracking</div>
+        <div class="as-feat"><div class="as-dot"></div>Estimated pickup countdown</div>
+        <div class="as-feat"><div class="as-dot"></div>Saved preferences &amp; favourites</div>
+        <div class="as-feat"><div class="as-dot"></div>Loyalty rewards built in</div>
+      </div>
+      <div class="dl-btns">
+        <a href="#" class="dl-btn">
+          <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          App Store
+        </a>
+        <a href="#" class="dl-btn">
+          <svg viewBox="0 0 24 24"><path d="M3.18 23.76c.3.17.65.19.97.06l12.26-6.97-2.63-2.62-10.6 9.53zm-1.04-20.7c-.09.23-.14.49-.14.78v18.62c0 .29.05.55.14.78l.07.07 10.43-10.43v-.24L2.21 2.99l-.07.07zm21.08 9.44l-2.95-1.68-2.93 2.93 2.93 2.93 2.96-1.69c.84-.48.84-1.26-.01-1.49zm-19.45 9.78L14.03 12 3.77 1.72c-.32-.13-.68-.1-.97.06-.53.3-.8.85-.8 1.49v18.62c0 .64.27 1.19.77 1.49z"/></svg>
+          Play Store
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-logo">
+      <div class="foot-onn">ONN</div>
+      <div class="foot-thego">the &nbsp; go</div>
+    </div>
+    <div class="foot-copy">© 2026 Onn The Go. All rights reserved.</div>
+    <div class="foot-est">est. 2026 · Delhi NCR</div>
+  </footer>
+
+</body>
+</html>
